@@ -20,11 +20,8 @@ Built with plain HTML, CSS and JavaScript. No frameworks, no build tools.
 ### Option 1: Hosted link (AI built in, no key needed)
 Open the hosted page in Chrome or Edge. The AI is built in, so there is nothing to install or configure. Share the link from the publish card first so that other people can open it.
 
-### Option 2: Run locally
-1. Put all the files in one folder.
-2. Install Python 3 from https://www.python.org/downloads. On Windows, tick **"Add python.exe to PATH"**.
-3. **Windows:** double-click `start.bat`. **Mac/Linux:** run `sh start.sh` in Terminal.
-4. Your browser opens `http://localhost:8000`. Keep the black window or Terminal open while you use the app.
+### Option 2: Run through github link (Live Demo)
+https://fareeharehan072-ctrl.github.io/khatnavis-cye2026/
 
 Do not double-click `index.html`. Browsers block the microphone on files opened that way.
 
