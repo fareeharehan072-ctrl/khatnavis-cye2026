@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KhatNavis — خط نویس | Pakistan's AI Civic-Tech Letter & Grievance Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="brand">
+    <span class="logo">خ</span>
+    <div>
+      <b>KhatNavis</b> <i>خط نویس</i>
+      <span class="tagline">Civic Grievance & Official Drafting Engine</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button id="guideBtn" class="nav-btn" type="button">📖 How it Works</button>
+    <details class="keybar" id="keybar">
+      <summary>🔑 AI Engine <span id="modeBadge" class="badge">Demo Mode</span></summary>
+      <div class="pop">
+        <div class="keyrow">
+          <input id="apiKey" type="password" placeholder="Paste Gemini API key" autocomplete="off">
+          <select id="model">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+          </select>
+          <button id="saveKey" class="btn sm">Save</button>
+        </div>
+        <p class="hint">Stored locally in your browser. Hosted link: AI is built in, no key needed. Local copy: add a free Gemini key, or use Demo Mode.</p>
+      </div>
+    </details>
+  </div>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow">🇵🇰 Empowering Pakistani Citizens · شہری سہولت</p>
+  <h1>Apni baat likhiye — <span class="urdu">سرکاری درخواست</span> payiye.</h1>
+  <p class="sub">Speak or write in Roman Urdu or English. KhatNavis detects the right Pakistani authority, flags missing legal details, drafts bilingual A4 applications, and maps your escalation ladder.</p>
+  <div class="pills">
+    <span>🎙️ Urdu & English Voice</span>
+    <span>⚖️ Legal & Escalation Path</span>
+    <span>🔍 Missing-Fact Detector</span>
+    <span>📱 Citizen Portal Ready</span>
+    <span>🖨️ A4 Print + Receiving Copy</span>
+  </div>
+</header>
+
+<main class="work">
+  <!-- LEFT COLUMN: INPUTS -->
+  <aside class="col-left">
+    <section class="card">
+      <h2><i>1</i> Describe your issue <span class="step-tag">Roman Urdu / English</span></h2>
+      <div class="samples">
+        <button class="chip" data-s="0">🏦 Bank blocked</button>
+        <button class="chip" data-s="1">💡 Street light</button>
+        <button class="chip" data-s="2">📱 Lost mobile</button>
+        <button class="chip" data-s="3">⚡ Overbilling</button>
+        <button class="chip" data-s="4">🪪 NADRA delay</button>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="cat">Department / Authority</label>
+          <select id="cat">
+            <option value="auto">✨ Auto-Detect Authority</option>
+            <option value="bank">Banking / SBP / Mohtasib</option>
+            <option value="muni">Municipal / CDA / LDA / WASA</option>
+            <option value="police">Police / SHO / Roznamcha</option>
+            <option value="nadra">NADRA / Passport Office</option>
+            <option value="util">Electricity / Gas / WAPDA / SNGPL</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tone">Drafting Tone</label>
+          <select id="tone">
+            <option>Respectful and formal</option>
+            <option>Firm and urgent (Escalation)</option>
+            <option>Polite and brief</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <textarea id="problem" rows="5" placeholder="e.g. Mera Meezan Bank account bina wajah block ho gaya hai, account number 0102-XXXX hai aur salary ruki hui hai..."></textarea>
+        <div class="voice">
+          <button id="mic" class="btn ghost sm" type="button">🎙️ Speak</button>
+          <select id="lang">
+            <option value="ur-PK">Urdu (ur-PK)</option>
+            <option value="en-PK">English (en-PK)</option>
+          </select>
+          <span id="micStatus" class="hint"></span>
+          <span id="count" class="hint right">0 chars</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <i>2</i> Applicant details
+        <label class="save-prof"><input type="checkbox" id="rememberProf"> Remember me</label>
+        <small id="meterTxt">0%</small>
+      </h2>
+      <div class="meter"><div id="meter"></div></div>
+      <div class="two">
+        <div class="field"><label for="name">Full Name (نام)</label><input id="name" placeholder="e.g. Ahmed Raza"></div>
+        <div class="field"><label for="father">Father / Husband Name</label><input id="father" placeholder="e.g. Muhammad Tariq"></div>
+        <div class="field"><label for="cnic">CNIC (شناختی کارڈ)</label><input id="cnic" placeholder="37405-1234567-1" maxlength="15" inputmode="numeric"></div>
+        <div class="field"><label for="phone">Mobile Number</label><input id="phone" placeholder="0300-1234567" maxlength="12" inputmode="tel"></div>
+        <div class="field"><label for="city">City / Sector / Mohalla</label><input id="city" placeholder="e.g. G-10/2, Islamabad"></div>
+        <div class="field"><label for="date">Application Date</label><input id="date" type="date"></div>
+      </div>
+      <div class="actions">
+        <button id="gen" class="btn primary">✍️ Draft Application <kbd>Ctrl+↵</kbd></button>
+        <button id="clear" class="btn ghost">Clear</button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- CENTER COLUMN: LIVE DOCUMENT WORKSPACE -->
+  <section class="col-mid preview">
+    <div class="bar">
+      <div class="tabs">
+        <button class="tab on" data-v="ur">اردو درخواست</button>
+        <button class="tab" data-v="en">English</button>
+        <button class="tab" data-v="both">Side-by-Side</button>
+      </div>
+      <div class="tools">
+        <label class="zoom">🔍 <input id="zoom" type="range" min="65" max="125" value="100"></label>
+        <button id="copy" class="btn ghost sm">📋 Copy</button>
+        <button id="dlDoc" class="btn ghost sm">📄 Word</button>
+        <button id="print" class="btn primary sm">🖨️ Print / PDF</button>
+      </div>
+    </div>
+
+    <!-- AI DIAGNOSTIC BANNER (Appears after drafting) -->
+    <div id="diagBar" class="diag-bar" hidden>
+      <div class="diag-top">
+        <span class="diag-score">Case Readiness: <b id="readinessScore">85%</b></span>
+        <span id="detectedAuth" class="diag-auth"></span>
+      </div>
+      <div id="missingWrap" class="missing-wrap" hidden>
+        <span class="missing-lbl">💡 Click to add missing details for a stronger case:</span>
+        <div id="missingChips" class="missing-chips"></div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTION & PORTAL BAR -->
+    <div id="actionStrip" class="action-strip" hidden>
+      <button id="pcpCopy" class="strip-btn" type="button">🇵🇰 Copy for Pakistan Citizen Portal</button>
+      <button id="waShare" class="strip-btn" type="button">💬 Send via WhatsApp</button>
+      <button id="insertUrduClause" class="strip-btn" type="button">✒️ Insert Attestation Line</button>
+    </div>
+
+    <p class="hint">✎ Live-editable A4 sheet — click any line directly on the paper to customize before printing.</p>
+
+    <div id="paper" class="paper view-ur">
+      <div class="empty">
+        <div class="seal">خ</div>
+        <strong>Your official A4 application will appear here.</strong>
+        <p>Select a sample case on the left or describe your problem in your own words.</p>
+        <span dir="rtl" class="urdu" style="font-size:18px;color:var(--g)">آپ کی سرکاری درخواست یہاں تیار ہوگی</span>
+      </div>
+    </div>
+
+    <div id="loading" class="loading" hidden>
+      <div class="spin"></div>
+      <div>Analyzing jurisdiction & drafting bilingual application...</div>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN: CIVIC INTELLIGENCE -->
+  <aside class="col-right">
+    <!-- ESCALATION LADDER CARD -->
+    <section class="card escalation-card" id="escBox" hidden>
+      <h2>⚖️ Escalation & Legal Path</h2>
+      <p id="legalRef" class="legal-ref"></p>
+      <ol id="escSteps" class="esc-steps"></ol>
+    </section>
+
+    <!-- DOCUMENT CHECKLIST -->
+    <section class="card" id="checkBox" hidden>
+      <h2>📎 Required Attachments <small id="chkTxt">0/0</small></h2>
+      <div class="meter"><div id="chkBar"></div></div>
+      <ul id="checkList"></ul>
+    </section>
+
+    <!-- FILING TIPS -->
+    <section class="card">
+      <h2>🧭 Submission Protocol</h2>
+      <ul id="tips" class="tips"></ul>
+    </section>
+
+    <!-- RECENT DRAFTS -->
+    <section class="card">
+      <h2>🕘 Saved Drafts <button id="histClear" class="link">clear</button></h2>
+      <ul id="hist" class="hist"><li class="hint">No drafts yet.</li></ul>
+    </section>
+  </aside>
+</main>
+
+<!-- HOW IT WORKS MODAL -->
+<dialog id="guideModal" class="modal">
+  <div class="modal-head"><h3>📖 User Guide · استعمال کی ہدایات</h3><button id="closeGuide" class="link" style="font-size:18px">✕</button></div>
+  <div class="gtabs"><button class="gtab on" data-g="en">English</button><button class="gtab" data-g="ur">اردو</button></div>
+  <div class="modal-body gpane" id="g-en"><ol class="steps">
+    <li><b>Describe your problem.</b> Type in Roman Urdu or English, press <b>🎙️ Speak</b>, or tap a sample case.</li>
+    <li><b>Choose department and tone.</b> Keep <i>Auto-Detect</i> or pick the authority yourself.</li>
+    <li><b>Fill your details.</b> Name, father/husband name, CNIC, phone and area. Tick <i>Remember me</i> to reuse them.</li>
+    <li><b>Press Draft Application</b> (or Ctrl+Enter). Urdu and English letters appear in seconds.</li>
+    <li><b>Review the insights.</b> Check the Case Readiness score, tap the yellow chips to add missing facts, follow the escalation path and tick the attachments.</li>
+    <li><b>Edit and print.</b> Click any line on the paper to edit. Press <b>Print / PDF</b>, make two copies and get the Receiving slip stamped.</li></ol>
+    <p class="hint">Voice works in Chrome or Edge on http://localhost with internet. An AI key is optional: without one, Demo Mode drafts instantly.</p></div>
+  <div class="modal-body gpane urdu" id="g-ur" dir="rtl" hidden><ol class="steps">
+    <li><b>اپنا مسئلہ بیان کریں۔</b> رومن اردو یا انگریزی میں لکھیں، <b>🎙️ Speak</b> دبا کر بولیں، یا کوئی نمونہ منتخب کریں۔</li>
+    <li><b>محکمہ اور انداز چنیں۔</b> <i>Auto-Detect</i> رکھیں یا متعلقہ محکمہ خود منتخب کریں۔</li>
+    <li><b>اپنی تفصیلات لکھیں۔</b> نام، ولدیت، شناختی کارڈ، فون اور پتہ۔ <i>Remember me</i> سے اگلی بار خود بھر جائیں گی۔</li>
+    <li><b>Draft Application دبائیں</b> (یا Ctrl+Enter)۔ اردو اور انگریزی درخواست چند سیکنڈ میں تیار ہو جائے گی۔</li>
+    <li><b>نتائج دیکھیں۔</b> کیس کی تیاری کا اسکور، پیلے بٹنوں سے غائب معلومات شامل کریں، اپیل کے مراحل دیکھیں اور لف کیے جانے والے کاغذات پر نشان لگائیں۔</li>
+    <li><b>ترمیم اور پرنٹ۔</b> کاغذ پر کسی بھی سطر پر کلک کر کے تبدیلی کریں، پھر <b>Print / PDF</b> دبائیں۔ دو کاپیاں نکالیں اور نیچے "وصولی رسید" پر مہر لگوائیں۔</li></ol>
+    <p class="hint">آواز کی سہولت کروم یا ایج میں، http://localhost پر اور انٹرنیٹ کے ساتھ چلتی ہے۔ API کی کے بغیر بھی ڈیمو موڈ فوراً درخواست بنا دیتا ہے۔</p></div>
+</dialog>
+
+<footer class="foot">Drafts are civic guidance, not formal legal counsel — verify details before submission. Built for Pakistani Citizens 🇵🇰</footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+<script src="features.js"></script>
+</body>
+</html>
